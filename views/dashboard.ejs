@@ -17,7 +17,7 @@
       <a href="/admin/home" class="block py-2.5 px-6 rounded hover:bg-blue-100 transition">Dashboard</a>
       <a href="/admin/users" class="block py-2.5 px-6 rounded hover:bg-blue-100 transition">Users</a>
       <a href="/admin/settings" class="block py-2.5 px-6 rounded hover:bg-blue-100 transition">Settings</a>
-      <form action="/login/admin" method="POST" class="mt-4">
+      <form action="/logoutadmin" method="POST" class="mt-4">
         <button type="submit" class="w-full text-left py-2.5 px-6 rounded hover:bg-red-100 transition text-red-600">Logout</button>
       </form>
     </nav>
@@ -37,21 +37,7 @@
     <main class="p-6 flex-1 overflow-y-auto">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- Card Example -->
-        <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
-          <h3 class="text-lg font-semibold text-gray-700">Total Users</h3>
-          <p class="mt-2 text-2xl font-bold text-blue-600"></p>
-        </div>
-
-        <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
-          <h3 class="text-lg font-semibold text-gray-700">Active Sessions</h3>
-          <p class="mt-2 text-2xl font-bold text-green-600"></p>
-        </div>
-
-        <div class="bg-white p-4 rounded-lg shadow hover:shadow-lg transition">
-          <h3 class="text-lg font-semibold text-gray-700">New Signups</h3>
-          <p class="mt-2 text-2xl font-bold text-purple-600"></p>
-        </div>
+        
 
       </div>
 
@@ -67,7 +53,7 @@
               <th class="px-6 py-3 text-left">status</th>
             </tr>
           </thead>
-            <% users.forEach(user =>{ %>
+            <% allUsers.forEach(user =>{ %>
 
         
           <tbody>
@@ -76,11 +62,22 @@
               <td class="px-6 py-3"><%=user.username%> </td>
               <td class="px-6 py-3"><%=user.email%> </td>
               <td class="px-6 py-3"><%=user.role%> </td>
-              <td class="px-6 py-3"> <form action="/admin/users/disable" method="POST">
-            <button type="submit" class="px-4 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">
+              <td class="px-6 py-3"> 
+                <% if (user.status =="active"){ %> 
+            <form action="/admin/dashboard/disable/<%=user._id%>/" method="POST">
+            <button type="submit" onclick="return confirm ('disable user')" class="px-4 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">
               disable
             </button>
-          </form> </td>
+                
+          </form> <% }else { %>
+          
+
+            <form action="/admin/dashboard/enable/<%=user._id%>" method="POST">
+            <button type="submit" onclick="return confirm ('enable user')" class="px-4 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">
+              Enable
+            </button>
+          <% } %>
+          </td>
             
           
             </tr>

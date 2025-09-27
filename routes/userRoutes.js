@@ -1,33 +1,43 @@
-import express from 'express'
-import {signupPage, loginPage,register, homePage, loginUser, adminlog, adminLogin} from './authController.js'
-import { isAuth } from '../model/userModel.js'
-import {  logoutuser } from './authController.js'
+import express from "express";
+import {
+    signupPage,
+    loginPage,
+    registerUser,
+    homePage,
+    loginUser,
+    adminlog,
+    adminLogin,
+    logoutadmin,
+    enableUser,
+    logoutuser,
+    displayUsers,
+    disableUser,
+} from "../controller/controllers.js";
+import { isAuth, adminAuth } from "../model/middlewares.js";
 
+const router = express.Router();
 
-const router = express.Router()
- 
-router.get('/signup',signupPage)
-router.get('/login',loginPage)
-router.post('/signup',register)
-router.post('/home',loginUser)
-router.get('/home',isAuth,homePage)
-router.post('/logout',logoutuser)
+//  user routes
 
-// admin
+router.get("/signup", signupPage);
+router.get("/login", loginPage);
+router.post("/signup", registerUser);
+router.post("/home", loginUser);
+router.get("/home", isAuth, homePage);
+router.post("/logout", logoutuser);
 
+// admin routes
 
-router.get('/login/admin', adminlog)
-router.post('/login/admin', adminLogin)
+router.get("/login/admin", adminlog);
+router.post("/login/admin", adminLogin);
+router.get("/admin/dashboard", adminAuth, displayUsers);
 
-router.get('/admin/dashboard',async (req, res) => {
+// enable/disable routes
+router.post("/admin/dashboard/disable/:id", disableUser);
+router.post("/admin/dashboard/enable/:id", enableUser);
 
-  const db = req.app.locals.db
-  const users =  await db.collection('users').find().toArray()
-  if (req.session.user.role !== 'admin') return res.redirect('/login/admin');
-  res.render('dashboard',{users});
-});
+// admin logout route
 
+router.post("/logoutadmin", adminAuth, logoutadmin);
 
-export default router
-
-
+export default router;
